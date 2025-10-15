@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando los Alcanos - Química Orgánica Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .molecule {
+            transition: all 0.3s ease;
+        }
+        
+        .molecule:hover {
+            transform: scale(1.1);
+        }
+        
+        .carbon {
+            fill: #2d3748;
+            stroke: #1a202c;
+            stroke-width: 2;
+        }
+        
+        .hydrogen {
+            fill: #e2e8f0;
+            stroke: #cbd5e0;
+            stroke-width: 1;
+        }
+        
+        .bond {
+            stroke: #4a5568;
+            stroke-width: 3;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100 font-sans">
+    <div class="min-h-full">
+        <!-- Header -->
+        <header class="gradient-bg text-white py-8">
+            <div class="max-w-6xl mx-auto px-6">
+                <h1 class="text-4xl font-bold mb-4">🧪 Explorando los Alcanos</h1>
+                <p class="text-xl opacity-90">Descubre los hidrocarburos saturados más fundamentales</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white shadow-md sticky top-0 z-10">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex space-x-8 py-4">
+                    <button onclick="showSection('intro')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors bg-blue-100 text-blue-700">
+                        Introducción
+                    </button>
+                    <button onclick="showSection('properties')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">
+                        Propiedades
+                    </button>
+                    <button onclick="showSection('isomers')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">
+                        Isómeros
+                    </button>
+                    <button onclick="showSection('interactive')" class="nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:bg-gray-100">
+                        Explorador
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto px-6 py-8">
+            <!-- Introducción Section -->
+            <section id="intro" class="section">
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">¿Qué son los Alcanos?</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="text-lg text-gray-700 mb-4">
+                                Los alcanos son <strong>hidrocarburos saturados</strong> compuestos únicamente por átomos de carbono (C) e hidrógeno (H).
+                            </p>
+                            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-4">
+                                <p class="text-blue-800 font-medium">Fórmula General:</p>
+                                <p class="text-2xl font-bold text-blue-900">C<sub>n</sub>H<sub>2n+2</sub></p>
+                                <p class="text-sm text-blue-700 mt-1">donde "n" es el número de átomos de carbono</p>
+                            </div>
+                            <p class="text-gray-700">
+                                Solo contienen <strong>enlaces sencillos</strong> entre carbonos, por lo que cada carbono está unido al máximo número posible de hidrógenos.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold mb-4 text-center">Metano (CH₄)</h3>
+                            <svg width="200" height="200" viewBox="0 0 200 200" class="mx-auto molecule">
+                                <!-- Carbono central -->
+                                <circle cx="100" cy="100" r="15" class="carbon"/>
+                                <text x="100" y="107" text-anchor="middle" fill="white" font-weight="bold">C</text>
+                                
+                                <!-- Hidrógenos -->
+                                <circle cx="100" cy="60" r="8" class="hydrogen"/>
+                                <text x="100" y="65" text-anchor="middle" fill="gray" font-size="12">H</text>
+                                
+                                <circle cx="140" cy="100" r="8" class="hydrogen"/>
+                                <text x="140" y="105" text-anchor="middle" fill="gray" font-size="12">H</text>
+                                
+                                <circle cx="100" cy="140" r="8" class="hydrogen"/>
+                                <text x="100" y="145" text-anchor="middle" fill="gray" font-size="12">H</text>
+                                
+                                <circle cx="60" cy="100" r="8" class="hydrogen"/>
+                                <text x="60" y="105" text-anchor="middle" fill="gray" font-size="12">H</text>
+                                
+                                <!-- Enlaces -->
+                                <line x1="100" y1="85" x2="100" y2="68" class="bond"/>
+                                <line x1="115" y1="100" x2="132" y2="100" class="bond"/>
+                                <line x1="100" y1="115" x2="100" y2="132" class="bond"/>
+                                <line x1="85" y1="100" x2="68" y2="100" class="bond"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Propiedades Section -->
+            <section id="properties" class="section hidden">
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Propiedades Físicas</h2>
+                    
+                    <!-- Estado Físico -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-4">Estado Físico a Temperatura Ambiente</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-blue-50 rounded-lg p-6 card-hover">
+                                <div class="text-4xl mb-3">💨</div>
+                                <h4 class="font-bold text-blue-800 mb-2">GASES</h4>
+                                <p class="text-sm text-blue-700 mb-3">C₁ - C₄</p>
+                                <ul class="text-sm text-blue-600 space-y-1">
+                                    <li>• Metano (CH₄)</li>
+                                    <li>• Etano (C₂H₆)</li>
+                                    <li>• Propano (C₃H₈)</li>
+                                    <li>• Butano (C₄H₁₀)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-green-50 rounded-lg p-6 card-hover">
+                                <div class="text-4xl mb-3">💧</div>
+                                <h4 class="font-bold text-green-800 mb-2">LÍQUIDOS</h4>
+                                <p class="text-sm text-green-700 mb-3">C₅ - C₁₇</p>
+                                <ul class="text-sm text-green-600 space-y-1">
+                                    <li>• Pentano (C₅H₁₂)</li>
+                                    <li>• Hexano (C₆H₁₄)</li>
+                                    <li>• Gasolina (C₅-C₁₂)</li>
+                                    <li>• Heptadecano (C₁₇H₃₆)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-lg p-6 card-hover">
+                                <div class="text-4xl mb-3">🧊</div>
+                                <h4 class="font-bold text-purple-800 mb-2">SÓLIDOS</h4>
+                                <p class="text-sm text-purple-700 mb-3">C₁₈+</p>
+                                <ul class="text-sm text-purple-600 space-y-1">
+                                    <li>• Octadecano (C₁₈H₃₈)</li>
+                                    <li>• Cera de parafina</li>
+                                    <li>• Alcanos de cadena larga</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Punto de Ebullición -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-4">Punto de Ebullición</h3>
+                        <div class="bg-gradient-to-r from-blue-100 to-red-100 rounded-lg p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-blue-700 font-medium">Menor P.E.</span>
+                                <span class="text-red-700 font-medium">Mayor P.E.</span>
+                            </div>
+                            <div class="relative">
+                                <div class="flex justify-between items-end h-32">
+                                    <div class="bg-blue-500 w-8 h-8 rounded-t"></div>
+                                    <div class="bg-blue-400 w-8 h-12 rounded-t"></div>
+                                    <div class="bg-green-400 w-8 h-16 rounded-t"></div>
+                                    <div class="bg-yellow-400 w-8 h-20 rounded-t"></div>
+                                    <div class="bg-orange-400 w-8 h-24 rounded-t"></div>
+                                    <div class="bg-red-400 w-8 h-28 rounded-t"></div>
+                                    <div class="bg-red-500 w-8 h-32 rounded-t"></div>
+                                </div>
+                                <div class="flex justify-between text-xs mt-2">
+                                    <span>C₁</span>
+                                    <span>C₂</span>
+                                    <span>C₃</span>
+                                    <span>C₄</span>
+                                    <span>C₅</span>
+                                    <span>C₆</span>
+                                    <span>C₇+</span>
+                                </div>
+                            </div>
+                            <p class="text-center text-gray-700 mt-4 font-medium">
+                                ↑ Más carbonos = Mayor punto de ebullición
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Solubilidad -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-4">Solubilidad</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                                <h4 class="font-bold text-red-800 mb-3">❌ NO se disuelven en agua</h4>
+                                <p class="text-red-700 text-sm mb-2">Los alcanos son <strong>no polares</strong></p>
+                                <p class="text-red-600 text-sm">El agua es polar → No hay afinidad</p>
+                            </div>
+                            
+                            <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                                <h4 class="font-bold text-green-800 mb-3">✅ SÍ se disuelven en solventes no polares</h4>
+                                <p class="text-green-700 text-sm mb-2">Principio: <strong>"Lo similar disuelve lo similar"</strong></p>
+                                <p class="text-green-600 text-sm">Importante en lípidos y membranas celulares</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Isómeros Section -->
+            <section id="isomers" class="section hidden">
+                <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Isomería Estructural</h2>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                        <p class="text-yellow-800">
+                            <strong>Isómeros estructurales:</strong> Compuestos con la misma fórmula molecular pero diferente estructura y propiedades.
+                        </p>
+                    </div>
+
+                    <!-- Butano Isómeros -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-4">Isómeros del Butano (C₄H₁₀)</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-blue-50 rounded-lg p-6">
+                                <h4 class="font-bold text-blue-800 mb-3">n-Butano (cadena lineal)</h4>
+                                <svg width="280" height="80" viewBox="0 0 280 80" class="mx-auto mb-3">
+                                    <!-- Carbonos -->
+                                    <circle cx="50" cy="40" r="12" class="carbon"/>
+                                    <text x="50" y="45" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <circle cx="110" cy="40" r="12" class="carbon"/>
+                                    <text x="110" y="45" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <circle cx="170" cy="40" r="12" class="carbon"/>
+                                    <text x="170" y="45" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <circle cx="230" cy="40" r="12" class="carbon"/>
+                                    <text x="230" y="45" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <!-- Enlaces C-C -->
+                                    <line x1="62" y1="40" x2="98" y2="40" class="bond"/>
+                                    <line x1="122" y1="40" x2="158" y2="40" class="bond"/>
+                                    <line x1="182" y1="40" x2="218" y2="40" class="bond"/>
+                                    
+                                    <!-- Hidrógenos (simplificados) -->
+                                    <text x="50" y="20" text-anchor="middle" fill="gray" font-size="8">H₃</text>
+                                    <text x="110" y="20" text-anchor="middle" fill="gray" font-size="8">H₂</text>
+                                    <text x="170" y="20" text-anchor="middle" fill="gray" font-size="8">H₂</text>
+                                    <text x="230" y="20" text-anchor="middle" fill="gray" font-size="8">H₃</text>
+                                </svg>
+                                <p class="text-sm text-blue-700">Punto de ebullición: -0.5°C</p>
+                            </div>
+                            
+                            <div class="bg-green-50 rounded-lg p-6">
+                                <h4 class="font-bold text-green-800 mb-3">Isobutano (ramificado)</h4>
+                                <svg width="280" height="100" viewBox="0 0 280 100" class="mx-auto mb-3">
+                                    <!-- Carbono central -->
+                                    <circle cx="140" cy="50" r="12" class="carbon"/>
+                                    <text x="140" y="55" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <!-- Carbonos ramificados -->
+                                    <circle cx="100" cy="50" r="12" class="carbon"/>
+                                    <text x="100" y="55" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <circle cx="180" cy="50" r="12" class="carbon"/>
+                                    <text x="180" y="55" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <circle cx="140" cy="20" r="12" class="carbon"/>
+                                    <text x="140" y="25" text-anchor="middle" fill="white" font-size="10">C</text>
+                                    
+                                    <!-- Enlaces -->
+                                    <line x1="112" y1="50" x2="128" y2="50" class="bond"/>
+                                    <line x1="152" y1="50" x2="168" y2="50" class="bond"/>
+                                    <line x1="140" y1="38" x2="140" y2="32" class="bond"/>
+                                    
+                                    <!-- Hidrógenos -->
+                                    <text x="100" y="75" text-anchor="middle" fill="gray" font-size="8">H₃</text>
+                                    <text x="180" y="75" text-anchor="middle" fill="gray" font-size="8">H₃</text>
+                                    <text x="140" y="10" text-anchor="middle" fill="gray" font-size="8">H₃</text>
+                                    <text x="160" y="65" text-anchor="middle" fill="gray" font-size="8">H</text>
+                                </svg>
+                                <p class="text-sm text-green-700">Punto de ebullición: -11.7°C</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pentano Isómeros -->
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-4">Isómeros del Pentano (C₅H₁₂)</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-blue-800">n-Pentano</span>
+                                    <span class="text-blue-600 text-sm">P.E.: 36.1°C</span>
+                                </div>
+                                <div class="text-xs text-blue-600 mt-1">CH₃-CH₂-CH₂-CH₂-CH₃</div>
+                            </div>
+                            
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-green-800">Isopentano (2-metilbutano)</span>
+                                    <span class="text-green-600 text-sm">P.E.: 27.7°C</span>
+                                </div>
+                                <div class="text-xs text-green-600 mt-1">CH₃-CH(CH₃)-CH₂-CH₃</div>
+                            </div>
+                            
+                            <div class="bg-purple-50 rounded-lg p-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-medium text-purple-800">Neopentano (2,2-dimetilpropano)</span>
+                                    <span class="text-purple-600 text-sm">P.E.: 9.5°C</span>
+                                </div>
+                                <div class="text-xs text-purple-600 mt-1">C(CH₃)₄</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mt-4">
+                            <p class="text-orange-800 font-medium">📊 Regla importante:</p>
+                            <p class="text-orange-700 text-sm">Más ramificaciones = Menor punto de ebullición</p>
+                        </div>
+                        
+                        <!-- Relevancia Biológica -->
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-lg p-6 mt-6">
+                            <h4 class="text-xl font-bold text-purple-800 mb-3">🧬 Relevancia en Biomoléculas</h4>
+                            <p class="text-purple-700 mb-4">
+                                Este conocimiento es fundamental para entender cómo las estructuras de las biomoléculas, como los <strong>ácidos grasos</strong> (que tienen largas colas de alcano), influyen en sus funciones biológicas en el cuerpo.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border border-purple-100">
+                                    <h5 class="font-semibold text-purple-800 mb-2">🥑 Ácidos Grasos Saturados</h5>
+                                    <p class="text-sm text-purple-700 mb-2">Contienen cadenas de alcano lineales</p>
+                                    <ul class="text-xs text-purple-600 space-y-1">
+                                        <li>• Más empaquetados = Sólidos a temp. ambiente</li>
+                                        <li>• Ejemplo: Mantequilla, grasa animal</li>
+                                        <li>• Mayor punto de fusión</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="bg-white rounded-lg p-4 border border-purple-100">
+                                    <h5 class="font-semibold text-purple-800 mb-2">🫒 Membranas Celulares</h5>
+                                    <p class="text-sm text-purple-700 mb-2">Las colas hidrocarbonadas determinan fluidez</p>
+                                    <ul class="text-xs text-purple-600 space-y-1">
+                                        <li>• Cadenas largas = Menos fluidas</li>
+                                        <li>• Ramificaciones = Más fluidas</li>
+                                        <li>• Crucial para función celular</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Explorer -->
+            <section id="interactive" class="section hidden">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Explorador Interactivo de Alcanos</h2>
+                    
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Selector -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">Selecciona un alcano:</h3>
+                            <div class="space-y-2 mb-6">
+                                <button onclick="showAlkane('methane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Metano</span> - CH₄
+                                </button>
+                                <button onclick="showAlkane('ethane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Etano</span> - C₂H₆
+                                </button>
+                                <button onclick="showAlkane('propane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Propano</span> - C₃H₈
+                                </button>
+                                <button onclick="showAlkane('butane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Butano</span> - C₄H₁₀
+                                </button>
+                                <button onclick="showAlkane('pentane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Pentano</span> - C₅H₁₂
+                                </button>
+                                <button onclick="showAlkane('hexane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Hexano</span> - C₆H₁₄
+                                </button>
+                                <button onclick="showAlkane('heptane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Heptano</span> - C₇H₁₆
+                                </button>
+                                <button onclick="showAlkane('octane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Octano</span> - C₈H₁₈
+                                </button>
+                                <button onclick="showAlkane('nonane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Nonano</span> - C₉H₂₀
+                                </button>
+                                <button onclick="showAlkane('decane')" class="alkane-btn w-full text-left p-3 rounded-lg border hover:bg-blue-50 transition-colors">
+                                    <span class="font-medium">Decano</span> - C₁₀H₂₂
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Display Area -->
+                        <div>
+                            <div id="alkane-display" class="bg-gray-50 rounded-lg p-6 min-h-64">
+                                <div class="text-center text-gray-500 mt-20">
+                                    Selecciona un alcano para ver sus propiedades
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8 mt-16">
+            <div class="max-w-6xl mx-auto px-6 text-center">
+                <p class="text-gray-300">🧪 Química Orgánica Interactiva - Explorando los fundamentos de los alcanos</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('fade-in');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'text-blue-700');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            
+            event.target.classList.remove('text-gray-600', 'hover:bg-gray-100');
+            event.target.classList.add('bg-blue-100', 'text-blue-700');
+        }
+
+        // Alkane data
+        const alkanes = {
+            methane: {
+                name: 'Metano',
+                formula: 'CH₄',
+                carbons: 1,
+                state: 'Gas',
+                boilingPoint: '-161.5°C',
+                uses: 'Gas natural, combustible',
+                color: 'bg-blue-100'
+            },
+            ethane: {
+                name: 'Etano',
+                formula: 'C₂H₆',
+                carbons: 2,
+                state: 'Gas',
+                boilingPoint: '-88.6°C',
+                uses: 'Producción de etileno',
+                color: 'bg-blue-100'
+            },
+            propane: {
+                name: 'Propano',
+                formula: 'C₃H₈',
+                carbons: 3,
+                state: 'Gas',
+                boilingPoint: '-42.1°C',
+                uses: 'Gas licuado (GLP), calefacción',
+                color: 'bg-blue-100'
+            },
+            butane: {
+                name: 'Butano',
+                formula: 'C₄H₁₀',
+                carbons: 4,
+                state: 'Gas',
+                boilingPoint: '-0.5°C',
+                uses: 'Encendedores, gas licuado',
+                color: 'bg-blue-100'
+            },
+            pentane: {
+                name: 'Pentano',
+                formula: 'C₅H₁₂',
+                carbons: 5,
+                state: 'Líquido',
+                boilingPoint: '36.1°C',
+                uses: 'Solvente, gasolina',
+                color: 'bg-green-100'
+            },
+            hexane: {
+                name: 'Hexano',
+                formula: 'C₆H₁₄',
+                carbons: 6,
+                state: 'Líquido',
+                boilingPoint: '68.7°C',
+                uses: 'Solvente no polar, extracción',
+                color: 'bg-green-100'
+            },
+            heptane: {
+                name: 'Heptano',
+                formula: 'C₇H₁₆',
+                carbons: 7,
+                state: 'Líquido',
+                boilingPoint: '98.4°C',
+                uses: 'Gasolina, estándar de octanaje',
+                color: 'bg-green-100'
+            },
+            octane: {
+                name: 'Octano',
+                formula: 'C₈H₁₈',
+                carbons: 8,
+                state: 'Líquido',
+                boilingPoint: '125.7°C',
+                uses: 'Gasolina, referencia de octanaje',
+                color: 'bg-green-100'
+            },
+            nonane: {
+                name: 'Nonano',
+                formula: 'C₉H₂₀',
+                carbons: 9,
+                state: 'Líquido',
+                boilingPoint: '150.8°C',
+                uses: 'Combustible, solvente industrial',
+                color: 'bg-green-100'
+            },
+            decane: {
+                name: 'Decano',
+                formula: 'C₁₀H₂₂',
+                carbons: 10,
+                state: 'Líquido',
+                boilingPoint: '174.0°C',
+                uses: 'Combustible diésel, queroseno',
+                color: 'bg-orange-100'
+            }
+        };
+
+        function showAlkane(alkaneKey) {
+            const alkane = alkanes[alkaneKey];
+            const display = document.getElementById('alkane-display');
+            
+            // Update button states
+            document.querySelectorAll('.alkane-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'border-blue-300');
+            });
+            event.target.classList.add('bg-blue-100', 'border-blue-300');
+            
+            display.innerHTML = `
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">${alkane.name}</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white rounded-lg p-4 border">
+                            <div class="text-sm text-gray-600">Fórmula</div>
+                            <div class="text-xl font-bold">${alkane.formula}</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border">
+                            <div class="text-sm text-gray-600">Carbonos</div>
+                            <div class="text-xl font-bold">${alkane.carbons}</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border">
+                            <div class="text-sm text-gray-600">Estado</div>
+                            <div class="text-xl font-bold">${alkane.state}</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border">
+                            <div class="text-sm text-gray-600">P. Ebullición</div>
+                            <div class="text-xl font-bold">${alkane.boilingPoint}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="${alkane.color} rounded-lg p-4">
+                        <div class="font-medium text-gray-800 mb-2">Usos principales:</div>
+                        <div class="text-gray-700">${alkane.uses}</div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <div class="inline-block px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg">
+                            ${alkane.carbons} átomo${alkane.carbons > 1 ? 's' : ''} de carbono
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('intro');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f18c6bc7ceb789',t:'MTc2MDU1NDcxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
